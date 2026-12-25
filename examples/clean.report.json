@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "document_units": 100,
+    "covered_units": 100,
+    "gap_units": 0,
+    "extra_units": 20,
+    "redundancy_ratio": 0.2,
+    "peak_depth": 2
+  },
+  "details": {
+    "gaps": [],
+    "overlap_segments": [
+      {
+        "start": 40,
+        "end": 60,
+        "depth": 2
+      }
+    ]
+  }
+}

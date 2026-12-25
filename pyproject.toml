@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chunkspangauge"
+version = "0.1.0"
+description = "Measure real coverage, gaps and redundant chunk tokens."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "0BSD"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+chunkspangauge = "chunkspangauge:main"
+
+[tool.setuptools]
+py-modules = ["chunkspangauge"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
