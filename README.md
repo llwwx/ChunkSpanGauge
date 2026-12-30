@@ -69,7 +69,7 @@ chunkspangauge examples/flagged.json
 
 ## How it works
 
-Chunking with overlap can miss content or repeatedly consume context. Sweep half-open intervals, merge their union, and locate uncovered or multiply represented regions.
+Sweep sorted endpoints to find gaps, overlapping intervals and peak coverage depth. Redundancy is the sum of chunk lengths minus the covered union length, divided by that union length. With zero coverage the ratio is 0, and the full-coverage check still fails if enabled.
 
 ## Integration
 
@@ -114,7 +114,7 @@ chunkspangauge examples/clean.json --json > report.json
 
 ## Input and output
 
-length: total document units; chunks: unique id, start, end (integer half-open intervals). Optional max_redundancy_ratio (nonnegative), require_full (boolean).
+Set integer `length` from 1 to 10¹². Each item in `chunks` needs a unique nonempty string `id` and integer offsets for `[start, end)` with `0 ≤ start < end ≤ length`. Boolean `require_full` defaults to `true` and nonnegative `max_redundancy_ratio` defaults to 1.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -153,7 +153,7 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Offsets must use a consistent unit. It measures geometry, not textual relevance.
+Use one unit for every offset, span and document length. A byte offset and a token offset cannot be compared directly. Coverage alone says nothing about the relevance of the text.
 
 ## Development
 

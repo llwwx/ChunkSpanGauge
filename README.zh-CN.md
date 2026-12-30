@@ -69,7 +69,7 @@ chunkspangauge examples/flagged.json
 
 ## 工作原理
 
-length 与 chunks 使用统一单位。每个分块需要唯一 id 及整数半开区间 [start,end)。扫描端点计算空白和重复覆盖。
+按顺序扫描端点，定位空白、重叠区间和覆盖深度峰值。分块长度之和减去覆盖并集长度，再除以并集长度，得到冗余率。零覆盖时冗余率为 0，若启用全覆盖检查仍会失败。
 
 ## 集成示例
 
@@ -114,7 +114,7 @@ chunkspangauge examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+整数 `length` 取 1 至 10¹²。`chunks` 中每项需有唯一非空字符串 `id`，并用整数偏移量表示半开区间 `[start, end)`，满足 `0 ≤ start < end ≤ length`。布尔值 `require_full` 默认为 `true`，非负上限 `max_redundancy_ratio` 默认为 1。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -153,7 +153,7 @@ chunkspangauge [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-可用 require_full 和非负 max_redundancy_ratio 约束覆盖情况，结果不评价语义相关性。
+所有偏移量、区间和文档长度必须使用同一单位。字节偏移量不能直接和词元偏移量比较。覆盖情况无法说明文本是否相关。
 
 ## 开发验证
 
