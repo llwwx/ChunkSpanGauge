@@ -1,28 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="en">
-<title>ChunkSpanGauge · Measure real coverage, gaps and redundant chunk tokens.</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#79dfff" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#79dfff" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#79dfff" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#79dfff" text-anchor="start">TEXT  SPLITTING</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">ChunkSpanGauge</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17.9" font-weight="400" fill="#b7c8df" text-anchor="start">Measure real coverage, gaps and redundant chunk</text>
-<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">tokens.</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="109" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="242.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Local CLI</text>
-<rect x="309" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="341.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#79dfff"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">Example comparison</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">gap_units</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">Pass</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">Review</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">50</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">ChunkSpanGauge</title>
+<desc id="desc">Check whether any one retrieval chunk contains a required claim, even when the whole document is covered.</desc>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#271e1e"/>
+<g transform="translate(555 56) rotate(-9) scale(1)">
+<rect x="0" y="0" width="180" height="212" rx="2" fill="#fbf6eb" stroke="#271e1e" stroke-width="2"/>
+<rect x="24" y="64" width="131" height="19" rx="2" fill="#fdc585"/>
+<path d="M24 36L122 36" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 54L110 54" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 72L143 72" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 90L107 90" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 108L159 108" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 126L90 126" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 144L136 144" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 162L156 162" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 180L80 180" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+</g>
+<g transform="translate(718 25) rotate(8) scale(1)">
+<rect x="0" y="0" width="180" height="212" rx="2" fill="#fbf6eb" stroke="#271e1e" stroke-width="2"/>
+<rect x="24" y="64" width="131" height="19" rx="2" fill="#f29680"/>
+<path d="M24 36L122 36" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 54L110 54" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 72L143 72" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 90L107 90" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 108L159 108" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 126L90 126" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 144L136 144" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 162L156 162" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+<path d="M24 180L80 180" fill="none" stroke="#271e1e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="0.56"/>
+</g>
+<path d="M633 120C668 52 776 213 835 127" fill="none" stroke="#c65637" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+<text style="white-space:pre" x="42" y="53" font-size="16" fill="#fdc585" font-weight="700" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace" letter-spacing="1.4">RETRIEVAL    /    SPAN AUDIT</text>
+<text x="40" y="136" font-size="51" fill="#f9f0df" font-weight="700" font-family="Georgia,'Times New Roman','Songti SC','SimSun',serif">ChunkSpanGauge</text>
+<text x="45" y="183" font-size="25" fill="#f9f0df" font-weight="500">Did the whole answer fit?</text>
+<text style="white-space:pre" x="45" y="235" font-size="19" fill="#f29680" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">[35, 65)    /    split</text>
 </svg>

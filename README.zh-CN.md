@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="ChunkSpanGauge · 区间扫描计算检索分块覆盖、间隙、重复量" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="ChunkSpanGauge · 论据区间 [35,65) 超出了两个切块各自的边界" width="100%">
 
-**区间扫描计算检索分块覆盖、间隙、重复量**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**核对检索切块能否完整容纳指定论据，找出全文覆盖无缺口却仍被切断的答案。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/ChunkSpanGauge/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+全文每个词元都已索引，单次检索却可能只返回论据的开头或结尾。请标出**必须一起返回的区间**。
 
 ## 一分钟上手 · 一次检索能否返回完整答案
 
@@ -41,13 +41,17 @@ python chunkspangauge.py examples/answer_span.json --json
 
 每段使用唯一字符串 ID，`start` 和 `end` 沿用文档坐标，左闭右开。即使 `require_full:false`，每段也必须有一个完整容纳它的分块。`split` 表示并集覆盖但单块不完整，`gap` 表示存在缺口。扫描时优先选终点最远的块，同终点依次按起点和 ID 选取。工具只看坐标，不执行分词。
 
+<img src="assets/demo.zh-CN.svg" alt="answer_span.json 的终端结果及退出码 1" width="100%">
+
 ## 为什么用 ChunkSpanGauge
 
 - 末段提前结束。
 - 重叠区放大索引长度。
 - 相接的区间被重复计数。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · gap_units" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="论据区间 [35,65) 超出了两个切块各自的边界" width="100%">
+
+切块 `a` 缺少最后 5 个单位，切块 `b` 缺少最前 5 个。较短的 `source` 区间已完整落入 `a`，无需调整。
 
 ## 快速开始
 
@@ -64,8 +68,6 @@ chunkspangauge examples/clean.json --json
 ```bash
 chunkspangauge examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="ChunkSpanGauge 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -156,6 +158,8 @@ chunkspangauge [-h] [--version] [--json] input
 所有偏移量、区间和文档长度必须使用同一单位。字节偏移量不能直接和词元偏移量比较。覆盖情况无法说明文本是否相关。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

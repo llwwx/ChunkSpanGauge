@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="ChunkSpanGauge · Measure real coverage, gaps and redundant chunk tokens." width="100%">
+<img src="assets/banner.svg" alt="ChunkSpanGauge · Claim [35,65) extends beyond both overlapping chunks" width="100%">
 
-**Measure real coverage, gaps and redundant chunk tokens.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Check whether any one retrieval chunk contains a required claim, even when the whole document is covered.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/ChunkSpanGauge/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+A retriever can return only the beginning or end of a claim even when every token is indexed. Mark **the span that must travel together**.
 
 ## One minute · Can a retriever return the whole answer?
 
@@ -41,13 +41,17 @@ python chunkspangauge.py examples/answer_span.json --json
 
 Use unique string IDs and half-open `start` and `end` offsets in the document unit system. Each span needs one containing chunk, even with `require_full:false`. `split` means the union covers it. `gap` means units are missing. A sweep selects a witness with the farthest end, breaking ties by earliest start then ID. It checks coordinates only, without tokenizing text.
 
+<img src="assets/demo.svg" alt="answer_span.json · ChunkSpanGauge terminal output and exit 1" width="100%">
+
 ## Why ChunkSpanGauge?
 
 - A final chunk stops early.
 - Overlap inflates the indexed length.
 - Touching spans are counted twice.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · gap_units" width="100%">
+<img src="assets/concept.svg" alt="Claim [35,65) extends beyond both overlapping chunks" width="100%">
+
+Chunk `a` misses the last five units. Chunk `b` misses the first five. The shorter `source` span fits in `a`, so it needs no change.
 
 ## Quick start
 
@@ -64,8 +68,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 chunkspangauge examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="ChunkSpanGauge terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -156,6 +158,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Use one unit for every offset, span and document length. A byte offset and a token offset cannot be compared directly. Coverage alone says nothing about the relevance of the text.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
