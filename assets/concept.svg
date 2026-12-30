@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
 <title id="title">Claim [35,65) extends beyond both overlapping chunks</title>
-<desc id="desc">Chunk ¤a¤ misses the last five units. Chunk ¤b¤ misses the first five. The shorter ¤source¤ span fits in ¤a¤, so it needs no change.</desc>
+<desc id="desc">Chunk a misses the last five units. Chunk b misses the first five. The shorter source span fits in a, so it needs no change.</desc>
 <rect x="0" y="0" width="960" height="352" rx="0" fill="#fbf6eb"/>
 <text x="41" y="48" font-size="29" fill="#271e1e" font-weight="700" font-family="Georgia,'Times New Roman','Songti SC','SimSun',serif">100% coverage. One split claim.</text>
 <path d="M43 71L919 71" fill="none" stroke="#82513c" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.3"/>
