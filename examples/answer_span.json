@@ -1,0 +1,28 @@
+{
+  "length": 100,
+  "chunks": [
+    {
+      "id": "a",
+      "start": 0,
+      "end": 60
+    },
+    {
+      "id": "b",
+      "start": 40,
+      "end": 100
+    }
+  ],
+  "max_redundancy_ratio": 0.25,
+  "required_spans": [
+    {
+      "id": "claim",
+      "start": 35,
+      "end": 65
+    },
+    {
+      "id": "source",
+      "start": 5,
+      "end": 25
+    }
+  ]
+}

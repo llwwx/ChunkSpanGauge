@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "document_units": 100,
+    "covered_units": 100,
+    "gap_units": 0,
+    "extra_units": 20,
+    "redundancy_ratio": 0.2,
+    "peak_depth": 2,
+    "spans_without_chunk": 1
+  },
+  "details": {
+    "gaps": [],
+    "overlap_segments": [
+      {
+        "start": 40,
+        "end": 60,
+        "depth": 2
+      }
+    ],
+    "required_spans": [
+      {
+        "id": "source",
+        "status": "contained",
+        "chunk": "a"
+      },
+      {
+        "id": "claim",
+        "status": "split",
+        "chunk": null
+      }
+    ]
+  }
+}

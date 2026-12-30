@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Measure real coverage, gaps and redundant chunk tokens."""
 
 from __future__ import annotations
 
@@ -51,19 +51,46 @@ PROJECT = "ChunkSpanGauge"
 TAGLINE = "Measure real coverage, gaps and redundant chunk tokens."
 
 
+def _ranges(data, key, length):
+    seen = set()
+    for item in rows(data, key):
+        name = item["id"]
+        start = integer(item["start"], 0, length)
+        end = integer(item["end"], 0, length)
+        if not isinstance(name, str) or not name or name in seen or end <= start:
+            raise ValueError(f"invalid {key} range or ID")
+        seen.add(name)
+        yield start, end, name
+
+
+def _span_witnesses(spans, chunks, gaps):
+    """One sweep over sorted starts, keeping the farthest reachable endpoint."""
+    from bisect import bisect_right
+
+    stop_points = [stop for _, stop in gaps]
+    index = 0
+    farthest = -1
+    witness = None
+    for start, end, name in sorted(spans):
+        while index < len(chunks) and chunks[index][0] <= start:
+            _, right, chunk_id = chunks[index]
+            if right > farthest:
+                farthest, witness = right, chunk_id
+            index += 1
+        if farthest >= end:
+            yield {"id": name, "status": "contained", "chunk": witness}
+        else:
+            pos = bisect_right(stop_points, start)
+            missing = pos < len(gaps) and gaps[pos][0] < end
+            yield {"id": name, "status": "gap" if missing else "split", "chunk": None}
+
+
 def analyze(data, base_dir):
     length = integer(data["length"], 1, 10**12)
-    rr = rows(data, "chunks")
     events = {0: 0, length: 0}
-    seen = set()
+    chunks = list(_ranges(data, "chunks", length))
     total = 0
-    for c in rr:
-        k = c["id"]
-        a = integer(c["start"], 0, length)
-        b = integer(c["end"], 0, length)
-        if not isinstance(k, str) or k in seen or not k or b <= a:
-            raise ValueError("invalid chunk range or ID")
-        seen.add(k)
+    for a, b, _ in chunks:
         events[a] = events.get(a, 0) + 1
         events[b] = events.get(b, 0) - 1
         total += b - a
@@ -89,7 +116,7 @@ def analyze(data, base_dir):
     full = data.get("require_full", True)
     if limit < 0 or not isinstance(full, bool):
         raise ValueError("invalid policy")
-    return report(
+    result = report(
         (not full or covered == length) and ratio <= limit,
         {
             "document_units": length,
@@ -101,6 +128,15 @@ def analyze(data, base_dir):
         },
         {"gaps": gaps, "overlap_segments": overlap},
     )
+
+    if "required_spans" in data:
+        spans = _ranges(data, "required_spans", length)
+        items = list(_span_witnesses(spans, sorted(chunks), gaps))
+        missed = sum(row["chunk"] is None for row in items)
+        result["details"]["required_spans"] = items
+        result["summary"]["spans_without_chunk"] = missed
+        result["ok"] = result["ok"] and not missed
+    return result
 
 
 def main(argv=None):
@@ -119,7 +155,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

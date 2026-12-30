@@ -12,6 +12,35 @@
 
 </div>
 
+## One minute · Can a retriever return the whole answer?
+
+Chunks [0,60) and [40,100) cover every token. The claim [35,65) still crosses a seam. Declare it in `required_spans` to catch a failure that total coverage cannot show.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python chunkspangauge.py examples/answer_span.json --json
+```
+
+[Input](examples/answer_span.json) · [Full report](examples/answer_span.report.json) · Exit `1` · `details.required_spans`
+
+```json
+[
+  {
+    "id": "source",
+    "status": "contained",
+    "chunk": "a"
+  },
+  {
+    "id": "claim",
+    "status": "split",
+    "chunk": null
+  }
+]
+```
+
+Use unique string IDs and half-open `start` and `end` offsets in the document unit system. Each span needs one containing chunk, even with `require_full:false`. `split` means the union covers it. `gap` means units are missing. A sweep selects a witness with the farthest end, breaking ties by earliest start then ID. It checks coordinates only, without tokenizing text.
+
 ## Why ChunkSpanGauge?
 
 - A final chunk stops early.

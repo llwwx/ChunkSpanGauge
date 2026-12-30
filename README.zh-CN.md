@@ -12,6 +12,35 @@
 
 </div>
 
+## 一分钟上手 · 一次检索能否返回完整答案
+
+两个分块 [0,60) 和 [40,100) 覆盖了所有词元，但论断 [35,65) 仍跨越分块边界。将其列入 `required_spans`，就能发现总覆盖率无法揭示的问题。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python chunkspangauge.py examples/answer_span.json --json
+```
+
+[完整输入](examples/answer_span.json) · [完整报告](examples/answer_span.report.json) · 退出码 `1` · `details.required_spans`
+
+```json
+[
+  {
+    "id": "source",
+    "status": "contained",
+    "chunk": "a"
+  },
+  {
+    "id": "claim",
+    "status": "split",
+    "chunk": null
+  }
+]
+```
+
+每段使用唯一字符串 ID，`start` 和 `end` 沿用文档坐标，左闭右开。即使 `require_full:false`，每段也必须有一个完整容纳它的分块。`split` 表示并集覆盖但单块不完整，`gap` 表示存在缺口。扫描时优先选终点最远的块，同终点依次按起点和 ID 选取。工具只看坐标，不执行分词。
+
 ## 为什么用 ChunkSpanGauge
 
 - 末段提前结束。
